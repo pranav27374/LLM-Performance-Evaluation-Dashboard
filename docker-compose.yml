@@ -1,0 +1,10 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      LLM_EVAL_DATABASE_PATH: /app/data/llm_eval.sqlite3
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
